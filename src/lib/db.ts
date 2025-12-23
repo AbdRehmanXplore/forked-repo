@@ -57,25 +57,6 @@ export const marketService = {
     }
   },
 
-  async delete(id: number): Promise<boolean> {
-    try {
-      console.log('Deleting market:', id);
-      const { error } = await supabase
-        .from('markets')
-        .delete()
-        .eq('id', id);
-
-      if (error) {
-        console.error('Error deleting market:', error);
-        return false;
-      }
-      console.log('Market deleted successfully');
-      return true;
-    } catch (err) {
-      console.error('Market delete error:', err);
-      return false;
-    }
-  },
   async update(id: number, name: string): Promise<Market | null> {
     try {
       const { data, error } = await supabase
@@ -93,6 +74,26 @@ export const marketService = {
     } catch (err) {
       console.error('Market update error:', err);
       return null;
+    }
+  },
+
+  async delete(id: number): Promise<boolean> {
+    try {
+      console.log('Deleting market:', id);
+      const { error } = await supabase
+        .from('markets')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        console.error('Error deleting market:', error);
+        return false;
+      }
+      console.log('Market deleted successfully');
+      return true;
+    } catch (err) {
+      console.error('Market delete error:', err);
+      return false;
     }
   },
 };
@@ -208,11 +209,16 @@ export const managerService = {
     }
   },
 
-  async create(name: string, email: string, market_id: number | null): Promise<MarketManager | null> {
+  async create(
+    name: string,
+    email: string,
+    password: string,
+    market_id: number | null
+  ): Promise<MarketManager | null> {
     try {
       const { data, error } = await supabase
         .from('market_managers')
-        .insert([{ name, email, market_id }])
+        .insert([{ name, email, password, market_id }])
         .select()
         .single();
 
@@ -227,11 +233,24 @@ export const managerService = {
     }
   },
 
-  async update(id: number, name: string, email: string, market_id: number | null): Promise<MarketManager | null> {
+  async update(
+    id: number,
+    name: string,
+    email: string,
+    password?: string,
+    market_id?: number | null
+  ): Promise<MarketManager | null> {
     try {
+      const updateData: any = { name, email, market_id };
+      
+      // Only include password if provided
+      if (password) {
+        updateData.password = password;
+      }
+
       const { data, error } = await supabase
         .from('market_managers')
-        .update({ name, email, market_id })
+        .update(updateData)
         .eq('id', id)
         .select()
         .single();
