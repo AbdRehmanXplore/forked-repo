@@ -76,6 +76,25 @@ export const marketService = {
       return false;
     }
   },
+  async update(id: number, name: string): Promise<Market | null> {
+    try {
+      const { data, error } = await supabase
+        .from('markets')
+        .update({ name })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Error updating market:', error);
+        return null;
+      }
+      return (data as Market) || null;
+    } catch (err) {
+      console.error('Market update error:', err);
+      return null;
+    }
+  },
 };
 
 // Stores

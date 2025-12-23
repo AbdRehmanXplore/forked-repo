@@ -11,9 +11,9 @@ import {
   SafeAreaView,
   TextInput,
   Modal,
-  Picker,
   FlatList,
 } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
 import { useAuth } from '../context/AuthContext';
 import { Market, MarketManager, Store } from '../types';
 import { marketService, managerService, storeService, assignmentService } from '../lib/db';
@@ -135,8 +135,7 @@ export const AdminDashboardScreen: React.FC = () => {
       const newManager = await managerService.create(
         managerName,
         managerEmail,
-        managerMarket,
-        managerPassword
+        managerMarket
       );
       if (newManager) {
         showToast(`Manager "${managerName}" created!`, 'success');
@@ -507,7 +506,7 @@ export const AdminDashboardScreen: React.FC = () => {
               <Text style={styles.label}>Assign to Market</Text>
               <Picker
                 selectedValue={managerMarket}
-                onValueChange={(value) => setManagerMarket(value)}
+                onValueChange={(value: number | null) => setManagerMarket(value)}
                 style={styles.picker}
               >
                 <Picker.Item label="No Market" value={null} />
@@ -645,7 +644,7 @@ export const AdminDashboardScreen: React.FC = () => {
                     <Text style={[styles.cell, { flex: 1.3 }]}>{item.storeName}</Text>
                     <Text style={[styles.cell, { flex: 1 }]}>{item.marketName}</Text>
                     <Text style={[styles.cell, { flex: 1 }]}>{item.managerName}</Text>
-                    <View style={[styles.cell, { flex: 1.2, flexDirection: 'column' }]}>
+                    <View style={{ flex: 1.2, flexDirection: 'column' }}> 
                       <TouchableOpacity
                         style={styles.actionBtn}
                         onPress={() => handleEditStore(item)}
@@ -694,7 +693,7 @@ export const AdminDashboardScreen: React.FC = () => {
               <Text style={styles.label}>Select Market</Text>
               <Picker
                 selectedValue={newStoreMarket}
-                onValueChange={(value) => setNewStoreMarket(value)}
+                onValueChange={(value: number | null) => setNewStoreMarket(value)}
                 style={styles.picker}
               >
                 <Picker.Item label="No Market" value={null} />
@@ -708,7 +707,7 @@ export const AdminDashboardScreen: React.FC = () => {
               <Text style={styles.label}>Assign Manager</Text>
               <Picker
                 selectedValue={newStoreManager}
-                onValueChange={(value) => setNewStoreManager(value)}
+                onValueChange={(value: number | null) => setNewStoreManager(value)}
                 style={styles.picker}
               >
                 <Picker.Item label="No Manager" value={null} />
@@ -756,7 +755,7 @@ export const AdminDashboardScreen: React.FC = () => {
               <Text style={styles.label}>Market</Text>
               <Picker
                 selectedValue={newStoreMarket}
-                onValueChange={(value) => setNewStoreMarket(value)}
+                onValueChange={(value: number | null) => setNewStoreMarket(value)}
                 style={styles.picker}
               >
                 <Picker.Item label="No Market" value={null} />
@@ -770,7 +769,7 @@ export const AdminDashboardScreen: React.FC = () => {
               <Text style={styles.label}>Manager</Text>
               <Picker
                 selectedValue={newStoreManager}
-                onValueChange={(value) => setNewStoreManager(value)}
+                onValueChange={(value: number | null) => setNewStoreManager(value)}
                 style={styles.picker}
               >
                 <Picker.Item label="No Manager" value={null} />
@@ -825,7 +824,7 @@ export const AdminDashboardScreen: React.FC = () => {
               <Text style={styles.label}>Assign to Market</Text>
               <Picker
                 selectedValue={managerMarket}
-                onValueChange={(value) => setManagerMarket(value)}
+                onValueChange={(value: number | null) => setManagerMarket(value)}
                 style={styles.picker}
               >
                 <Picker.Item label="No Market" value={null} />

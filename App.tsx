@@ -6,7 +6,8 @@ import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { AdminDashboardScreen } from './src/screens/AdminDashboardScreen';
 import { ManagerDashboardScreen } from './src/screens/ManagerDashboardScreen';
-import { ToastContainer, ConfirmationModal } from './src/components/NotificationSystem';
+import Toast from 'react-native-toast-message';
+import { ConfirmationModal } from './src/components/NotificationSystem';
 
 function RootNavigator() {
   const { isLoggedIn, isAdmin, loading } = useAuth();
@@ -34,7 +35,7 @@ export default function App() {
   return (
     <AuthProvider>
       <RootNavigator />
-      <ToastContainer />
+      <Toast />
       <ConfirmationModal />
     </AuthProvider>
   );
